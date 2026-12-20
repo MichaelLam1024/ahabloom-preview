@@ -29,11 +29,11 @@ small{display:block;margin-top:14px;color:#8A7C6E;font-size:11px}
   <button id="go" type="submit">进入</button>
   <div class="msg" id="msg" role="status"></div>
   <small class="tip">小提示：在浏览器菜单里选「添加到主屏幕」，以后从桌面图标打开就是全屏，和真 App 一样。</small>
-  <small>版本 2026-12-20 07:31</small>
+  <small>版本 2026-12-20 16:15</small>
 </form>
 <script>
 (()=>{
-  const META={"salt":"0Gf5FuU9l0X6W/2hHeKdww==","iv":"yajB8EFV8BQj8Cqd","iter":250000,"size":16492838,"built":"2026-12-20 07:31"};
+  const META={"salt":"Bn35sV1QQqCXhxcbAS0zDA==","iv":"w2bhDH4qmBSYT+oT","iter":250000,"size":14810664,"built":"2026-12-20 16:15"};
   const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   const store='ahabloom-preview-key:'+META.salt;
   const msg=document.getElementById('msg'),go=document.getElementById('go');
@@ -42,7 +42,7 @@ small{display:block;margin-top:14px;color:#8A7C6E;font-size:11px}
   load().catch(()=>{});
   async function open(rawKey,remember){
     const key=await crypto.subtle.importKey('raw',rawKey,'AES-GCM',false,['decrypt']);
-    msg.className='msg ok';msg.textContent='正在打开（第一次需要下载约 16 MB）…';
+    msg.className='msg ok';msg.textContent='正在打开（第一次需要下载约 14 MB）…';
     const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(META.iv)},key,await load());
     if(remember)try{localStorage.setItem(store,btoa(String.fromCharCode(...new Uint8Array(rawKey))));}catch(e){}
     const html=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
