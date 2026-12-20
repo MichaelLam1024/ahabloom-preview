@@ -2,12 +2,14 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="AhaBloom"><meta name="theme-color" content="#FFFAF3">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <title>AhaBloom 原型预览</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{display:grid;place-items:center;padding:24px;background:#FFFAF3;color:#241C15;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 .card{width:min(100%,360px);padding:28px 22px 24px;border-radius:22px;background:#fff;box-shadow:0 10px 26px rgba(110,72,28,.16);text-align:center}
-.logo{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#E54F35;color:#fff;font:800 30px/1 sans-serif}
+.logo{display:block;width:72px;height:72px;margin:0 auto 10px;border-radius:18px}.tip{margin-top:16px;color:#574A3E;font-size:12px;line-height:1.5}
 h1{margin:0 0 4px;font-size:22px}p{margin:0 0 18px;color:#574A3E;font-size:14px}
 input[type=password]{width:100%;height:52px;padding:0 16px;border:1px solid #EADCC6;border-radius:14px;font-size:17px;background:#fff}
 input[type=password]:focus{outline:0;border-color:#F7BC3F;box-shadow:0 0 0 2px #F7BC3F}
@@ -19,18 +21,19 @@ small{display:block;margin-top:14px;color:#8A7C6E;font-size:11px}
 </style></head>
 <body>
 <form class="card" id="f" autocomplete="off">
-  <div class="logo" aria-hidden="true">A</div>
+  <img class="logo" src="icon-180.png" alt="" aria-hidden="true">
   <h1>AhaBloom 原型预览</h1>
   <p>内部预览，请输入访问密码</p>
   <input type="password" id="pw" placeholder="访问密码" aria-label="访问密码" required autofocus>
   <label class="keep"><input type="checkbox" id="keep" checked>在这台设备上记住</label>
   <button id="go" type="submit">进入</button>
   <div class="msg" id="msg" role="status"></div>
-  <small>版本 2026-12-20 02:43</small>
+  <small class="tip">小提示：在浏览器菜单里选「添加到主屏幕」，以后从桌面图标打开就是全屏，和真 App 一样。</small>
+  <small>版本 2026-12-20 07:31</small>
 </form>
 <script>
 (()=>{
-  const META={"salt":"YFj3aSjHBU37dlT3zBJYvQ==","iv":"8DTyAD52jML7Cf0i","iter":250000,"size":16491116,"built":"2026-12-20 02:43"};
+  const META={"salt":"0Gf5FuU9l0X6W/2hHeKdww==","iv":"yajB8EFV8BQj8Cqd","iter":250000,"size":16492838,"built":"2026-12-20 07:31"};
   const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   const store='ahabloom-preview-key:'+META.salt;
   const msg=document.getElementById('msg'),go=document.getElementById('go');
